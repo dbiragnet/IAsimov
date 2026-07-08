@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Compatibilidad Positrónica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#11132a;
+    --bg-2:#181b3a;
+    --paper:#f1e8d6;
+    --paper-2:#e6d9bd;
+    --ink:#241f1a;
+    --muted:#8a7f68;
+    --amber:#d98e3f;
+    --amber-dark:#b36f26;
+    --teal:#4e9b93;
+    --steel:#7c8aa8;
+    --violet:#9b6fb0;
+    --rust:#b84b32;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,.35) 0, transparent 60%),
+      radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,.25) 0, transparent 60%),
+      radial-gradient(1.5px 1.5px at 60% 70%, rgba(255,255,255,.3) 0, transparent 60%),
+      radial-gradient(1px 1px at 30% 85%, rgba(255,255,255,.2) 0, transparent 60%),
+      radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,.25) 0, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment:fixed;
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:32px 16px 64px;
+  }
+  .stage{
+    width:100%;
+    max-width:520px;
+  }
+  .brand{
+    text-align:center;
+    color:var(--paper-2);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    opacity:.55;
+    margin-bottom:14px;
+  }
+  .card{
+    background:var(--paper);
+    border-radius:3px;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.15);
+    position:relative;
+    padding:30px 26px 26px;
+    overflow:hidden;
+  }
+  .card::before{
+    content:'';
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 1px, transparent 1px 3px);
+    pointer-events:none;
+  }
+  .stamp-row{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; letter-spacing:.06em;
+    color:var(--muted);
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  .punch{
+    display:flex; gap:5px; margin:2px 0 20px;
+  }
+  .punch i{
+    flex:1; height:9px; border-radius:1px;
+    background:var(--paper-2);
+    border:1px solid rgba(36,31,26,.15);
+    position:relative;
+  }
+  .punch i.on{ background:var(--amber); border-color:var(--amber-dark); }
+  .punch i.on::after{
+    content:''; position:absolute; left:50%; top:50%; width:3px; height:3px;
+    background:var(--ink); border-radius:50%; transform:translate(-50%,-50%); opacity:.35;
+  }
+  h1.display{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:26px;
+    line-height:1.15;
+    margin:0 0 10px;
+    letter-spacing:-.01em;
+  }
+  p.lede{
+    font-size:15px; line-height:1.55; color:#4a4238; margin:0 0 20px;
+  }
+  .opt{
+    display:flex; align-items:flex-start; gap:12px;
+    width:100%; text-align:left;
+    background:#fffdf8;
+    border:1px solid rgba(36,31,26,.14);
+    border-radius:2px;
+    padding:13px 14px;
+    margin-bottom:9px;
+    cursor:pointer;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px;
+    line-height:1.4;
+    color:var(--ink);
+    transition:border-color .15s, background .15s, transform .1s;
+  }
+  .opt:hover{ border-color:var(--amber-dark); background:#fffaf0; }
+  .opt:active{ transform:scale(.995); }
+  .opt .k{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:12px;
+    color:var(--muted);
+    border:1px solid rgba(36,31,26,.2);
+    border-radius:50%;
+    width:20px; height:20px;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 20px;
+    margin-top:1px;
+  }
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; letter-spacing:.04em; text-transform:uppercase;
+    background:var(--ink); color:var(--paper);
+    border:none; border-radius:2px;
+    padding:13px 20px;
+    cursor:pointer;
+    width:100%;
+    transition:background .15s;
+  }
+  .btn:hover{ background:#3a3226; }
+  .btn.ghost{
+    background:transparent; color:var(--ink);
+    border:1px solid rgba(36,31,26,.3);
+  }
+  .btn.ghost:hover{ background:rgba(36,31,26,.06); }
+  .foot-link{
+    text-align:center; margin-top:16px;
+  }
+  .foot-link a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; color:var(--paper-2); opacity:.6;
+    text-decoration:none; letter-spacing:.05em;
+  }
+  .foot-link a:hover{ opacity:1; text-decoration:underline; }
+
+  /* Result card */
+  .badge-row{ display:flex; align-items:center; gap:16px; margin-bottom:16px; }
+  .badge{
+    width:64px; height:64px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex:0 0 64px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), 0 6px 16px -6px rgba(0,0,0,.4);
+  }
+  .badge svg{ width:32px; height:32px; }
+  .id-code{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase;
+  }
+  .archetype-name{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:22px; line-height:1.1; margin:2px 0 2px;
+  }
+  .archetype-epithet{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em;
+  }
+  .cut-line{
+    border:none; border-top:1px dashed rgba(36,31,26,.35); margin:18px 0;
+  }
+  .actions{ display:flex; gap:10px; margin-top:18px; }
+  .actions .btn{ flex:1; }
+
+  /* Group view */
+  .group-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:20px; margin:0 0 4px;
+  }
+  .group-sub{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted); margin-bottom:20px;
+    display:flex; align-items:center; gap:7px;
+  }
+  .dot-live{
+    width:7px; height:7px; border-radius:50%; background:var(--teal);
+    animation:blink 1.6s infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:.25;} }
+  .bar-row{ margin-bottom:14px; }
+  .bar-label{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; margin-bottom:5px;
+  }
+  .bar-label .n{ font-weight:600; }
+  .bar-track{
+    height:14px; background:rgba(36,31,26,.08); border-radius:2px; overflow:hidden;
+  }
+  .bar-fill{
+    height:100%; border-radius:2px; transition:width .6s ease;
+  }
+  .empty-note{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--muted); text-align:center; padding:20px 0;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="brand">Instituto de Robopsicología · Unidad de Diagnóstico</div>
+  <div class="card" id="card"></div>
+  <div class="foot-link" id="footLink"></div>
+</div>
+
+<script>
+const ARCHETYPES = {
+  A: {
+    name: 'Susan Calvin',
+    epithet: 'Robopsicóloga jefe',
+    color: 'var(--teal)',
+    colorHex: '#4e9b93',
+    desc: 'Te acercás a la ciencia ficción y a la inteligencia artificial haciendo la misma pregunta: ¿cómo funciona esto por dentro? Leés y usás con distancia crítica, contrastás cada respuesta antes de confiar en ella. Sos quien plantea la objeción incómoda en la reunión de equipo, y por eso el grupo la necesita.',
+    icon: `<circle cx="16" cy="16" r="7" fill="none" stroke="currentColor" stroke-width="2"/><line x1="21" y1="21" x2="27" y2="27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="12" x2="16" y2="20" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="16" x2="20" y2="16" stroke="currentColor" stroke-width="1.6"/>`
+  },
+  B: {
+    name: 'R. Daneel Olivaw',
+    epithet: 'Compañero de siglos',
+    color: 'var(--amber)',
+    colorHex: '#d98e3f',
+    desc: 'La ciencia ficción y la IA ya forman parte de tu manera de leer, planificar y enseñar. Las usás con naturalidad, casi sin notarlo, como quien lleva tanto tiempo acompañado que ya no distingue bien dónde termina la herramienta y dónde empieza el propio criterio.',
+    icon: `<path d="M16 6 L25 11 V21 L16 26 L7 21 V11 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><line x1="16" y1="6" x2="16" y2="26" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/>`
+  },
+  C: {
+    name: 'Elijah Baley',
+    epithet: 'Detective de Nueva York',
+    color: 'var(--steel)',
+    colorHex: '#7c8aa8',
+    desc: 'Desconfiás un poco al principio, y está bien: es la actitud de quien investiga antes de confiar. El primer paso te cuesta, pero una vez que empezás seguís preguntando hasta entender de qué se trata. Preferís avanzar despacio, y mejor si es acompañado/a.',
+    icon: `<path d="M9 13 L16 8 L23 13 V24 H9 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>`
+  },
+  D: {
+    name: 'Hari Seldon',
+    epithet: 'Psicohistoriador',
+    color: 'var(--violet)',
+    colorHex: '#9b6fb0',
+    desc: 'Lo que te interesa no es tanto usar la herramienta hoy, sino pensar qué significa a futuro: de la enseñanza, de la lectura, del campo. Pensás en escalas grandes, en tendencias, en qué mundo se está construyendo con todo esto.',
+    icon: `<path d="M16 8 C21 8 25 12 25 16 C25 20 21 24 16 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 12 C18.5 12 20.5 13.8 20.5 16 C20.5 18.2 18.5 20 16 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/>`
+  },
+  E: {
+    name: 'El Mulo',
+    epithet: 'La variable que nadie calculó',
+    color: 'var(--rust)',
+    colorHex: '#b84b32',
+    desc: 'No seguís el manual. Probás, mezclás, improvisás, y a veces te sorprendés a vos mismo/a con el resultado. Ni la ciencia ficción ni la IA te entran en un molde fijo: las hacés tuyas, a tu manera, sin plan preestablecido.',
+    icon: `<path d="M16 7 L18.3 13.2 L25 13.9 L19.8 18.1 L21.4 24.7 L16 21 L10.6 24.7 L12.2 18.1 L7 13.9 L13.7 13.2 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
+  }
+};
+
+const QUESTIONS = [
+  {
+    prompt: 'Pensá en tu relación con la ciencia ficción como género. ¿Cuál te representa hoy?',
+    options: [
+      { k:'A', t:'La leo y la analizo como quien diseca un cerebro positrónico: quiero entender cómo está hecha.' },
+      { k:'B', t:'La tengo incorporada a mi forma de leer y de dar clase, casi sin pensarlo.' },
+      { k:'C', t:'La leí poco, o hace tiempo, y ahora vuelvo con cierta desconfianza.' },
+      { k:'D', t:'Me atraen más sus preguntas grandes —el futuro, la sociedad, la ética— que las tramas en sí.' },
+      { k:'E', t:'La leo salteada, mezclada con otras cosas, sin un plan fijo.' },
+    ]
+  },
+  {
+    prompt: 'Y con la inteligencia artificial, ¿cómo es tu día a día?',
+    options: [
+      { k:'A', t:'La uso, pero con lupa: reviso y cuestiono cada respuesta antes de confiar en ella.' },
+      { k:'B', t:'Ya forma parte de mi flujo de trabajo, casi sin que lo registre.' },
+      { k:'C', t:'La probé poco, o solo cuando alguien me la mostró.' },
+      { k:'D', t:'Pienso más en lo que va a implicar a futuro que en usarla ahora mismo.' },
+      { k:'E', t:'La uso de manera libre y un poco caótica, según lo que se me ocurre en el momento.' },
+    ]
+  },
+  {
+    prompt: 'Si tuvieras que elegir un personaje de Asimov para representarte en este encuentro, ¿cuál sería?',
+    options: [
+      { k:'A', t:'Susan Calvin, que nunca deja de hacer preguntas.' },
+      { k:'B', t:'R. Daneel Olivaw, del que ya no se sabe si es "humano" o "máquina" del todo.' },
+      { k:'C', t:'Elijah Baley, que desconfía de los robots pero igual se pone a investigar.' },
+      { k:'D', t:'Hari Seldon, pensando el rumbo de la humanidad a largo plazo.' },
+      { k:'E', t:'El Mulo, que no entra en ningún plan ni cálculo previo.' },
+    ]
+  },
+  {
+    prompt: 'Cuando pensás usar IA para preparar una clase, ¿qué te pasa?',
+    options: [
+      { k:'A', t:'La uso, pero contrasto todo con lo que ya sé y con la bibliografía.' },
+      { k:'B', t:'Ya la integré a mi manera de planificar: es una herramienta más entre otras.' },
+      { k:'C', t:'Todavía me genera bastante resistencia o inseguridad.' },
+      { k:'D', t:'Me interesa más pensar qué implica para la enseñanza a futuro que usarla ya.' },
+      { k:'E', t:'La uso de formas distintas cada vez, medio improvisando.' },
+    ]
+  },
+  {
+    prompt: 'Frente a un texto de ciencia ficción nuevo, ¿qué es lo primero que hacés?',
+    options: [
+      { k:'A', t:'Busco entender la lógica interna, las reglas del mundo que construye.' },
+      { k:'B', t:'Me sumerjo directamente, sin pensarlo demasiado.' },
+      { k:'C', t:'Lo empiezo con cierta prevención: no es mi terreno más cómodo.' },
+      { k:'D', t:'Pienso en qué dice sobre nuestro presente o futuro posible.' },
+      { k:'E', t:'Salto de una parte a otra, sigo mi propio orden de lectura.' },
+    ]
+  },
+  {
+    prompt: 'Y para este encuentro puntual, ¿con qué actitud llegás?',
+    options: [
+      { k:'A', t:'Con preguntas concretas: quiero entender mejor cómo funciona todo esto.' },
+      { k:'B', t:'Con ganas de compartir cómo ya la vengo usando.' },
+      { k:'C', t:'Con cierta cautela, para ver primero de qué se trata.' },
+      { k:'D', t:'Con ganas de pensar hacia dónde vamos como docentes y como campo.' },
+      { k:'E', t:'Abierto/a a lo que surja, sin expectativa fija.' },
+    ]
+  }
+];
+
+let qIndex = 0;
+let answers = [];
+let mode = 'intro'; // intro | quiz | result | group
+let groupPoll = null;
+
+const cardEl = document.getElementById('card');
+const footEl = document.getElementById('footLink');
+
+function tallyToResult(){
+  const counts = { A:0,B:0,C:0,D:0,E:0 };
+  answers.forEach(k => counts[k]++);
+  let best = 'A', bestN = -1;
+  ['A','B','C','D','E'].forEach(k=>{
+    if (counts[k] > bestN){ bestN = counts[k]; best = k; }
+  });
+  return best;
+}
+
+async function submitResult(letter){
+  try{
+    const id = 'resp:' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+    await window.storage.set('postest:' + id, letter, true);
+  }catch(e){
+    console.error('No se pudo enviar el resultado', e);
+  }
+}
+
+function renderIntro(){
+  cardEl.innerHTML = `
+    <div class="stamp-row"><span>Expediente Nº ${String(Math.floor(Math.random()*89)+10)}-B</span><span>Confidencial</span></div>
+    <h1 class="display">Test de Compatibilidad Positrónica</h1>
+    <p class="lede">Antes de empezar el encuentro, un diagnóstico rápido: seis preguntas para ver con qué actitud llega cada quien a la ciencia ficción y a la inteligencia artificial. Al final, un perfil. Nadie sabrá tus respuestas individuales, solo tu resultado.</p>
+    <button class="btn" id="startBtn">Iniciar diagnóstico →</button>
+  `;
+  footEl.innerHTML = `<a href="#" id="toGroup">Modo proyección (panorama de la sala)</a>`;
+  document.getElementById('startBtn').onclick = () => { mode='quiz'; qIndex=0; answers=[]; render(); };
+  document.getElementById('toGroup').onclick = (e) => { e.preventDefault(); mode='group'; render(); };
+}
+
+function renderQuestion(){
+  const q = QUESTIONS[qIndex];
+  const punches = QUESTIONS.map((_,i)=>`<i class="${i<qIndex?'on':''}"></i>`).join('');
+  cardEl.innerHTML = `
+    <div class="stamp-row"><span>Pregunta ${qIndex+1} / ${QUESTIONS.length}</span><span>Diagnóstico en curso</span></div>
+    <div class="punch">${punches}</div>
+    <h1 class="display" style="font-size:19px;">${q.prompt}</h1>
+    <div style="margin-top:16px;">
+      ${q.options.map(o => `
+        <button class="opt" data-k="${o.k}">
+          <span class="k">${o.k}</span>
+          <span>${o.t}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+  footEl.innerHTML = '';
+  cardEl.querySelectorAll('.opt').forEach(btn=>{
+    btn.onclick = () => {
+      answers.push(btn.getAttribute('data-k'));
+      qIndex++;
+      if (qIndex >= QUESTIONS.length){
+        mode = 'result';
+      }
+      render();
+    };
+  });
+}
+
+function renderResult(){
+  const letter = tallyToResult();
+  const a = ARCHETYPES[letter];
+  submitResult(letter);
+  cardEl.innerHTML = `
+    <div class="stamp-row"><span>Resultado del diagnóstico</span><span>Unidad Nº ${String(Math.floor(Math.random()*899)+100)}</span></div>
+    <div class="badge-row">
+      <div class="badge" style="background:${a.colorHex}22; color:${a.colorHex};">
+        <svg viewBox="0 0 32 32">${a.icon}</svg>
+      </div>
+      <div>
+        <div class="id-code">Perfil positrónico</div>
+        <div class="archetype-name">${a.name}</div>
+        <div class="archetype-epithet">${a.epithet}</div>
+      </div>
+    </div>
+    <hr class="cut-line"/>
+    <p class="lede">${a.desc}</p>
+    <div class="actions">
+      <button class="btn ghost" id="retryBtn">Repetir</button>
+      <button class="btn" id="groupBtn">Ver panorama de la sala</button>
+    </div>
+  `;
+  footEl.innerHTML = '';
+  document.getElementById('retryBtn').onclick = () => { mode='intro'; render(); };
+  document.getElementById('groupBtn').onclick = () => { mode='group'; render(); };
+}
+
+async function fetchGroupCounts(){
+  const counts = { A:0,B:0,C:0,D:0,E:0 };
+  let total = 0;
+  try{
+    const listing = await window.storage.list('postest:resp:', true);
+    const keys = (listing && listing.keys) ? listing.keys : [];
+    const values = await Promise.all(keys.map(async k=>{
+      try{
+        const r = await window.storage.get(k, true);
+        return r ? r.value : null;
+      }catch(e){ return null; }
+    }));
+    values.forEach(v=>{
+      if (v && counts.hasOwnProperty(v)){ counts[v]++; total++; }
+    });
+  }catch(e){
+    console.error('No se pudo leer el panorama grupal', e);
+  }
+  return { counts, total };
+}
+
+async function renderGroup(){
+  cardEl.innerHTML = `
+    <div class="group-title">Panorama de la sala</div>
+    <div class="group-sub"><span class="dot-live"></span> actualizando en vivo</div>
+    <div id="bars"><div class="empty-note">Cargando lecturas del instituto…</div></div>
+  `;
+  footEl.innerHTML = `<a href="#" id="toIntro">← Volver al test</a> &nbsp;·&nbsp; <a href="#" id="resetAll">Reiniciar sala</a>`;
+  document.getElementById('toIntro').onclick = (e)=>{ e.preventDefault(); stopGroupPoll(); mode='intro'; render(); };
+  document.getElementById('resetAll').onclick = async (e)=>{
+    e.preventDefault();
+    if (!confirm('¿Borrar todas las respuestas registradas de la sala?')) return;
+    try{
+      const listing = await window.storage.list('postest:resp:', true);
+      const keys = (listing && listing.keys) ? listing.keys : [];
+      await Promise.all(keys.map(k => window.storage.delete(k, true).catch(()=>{})));
+    }catch(err){ console.error(err); }
+    drawBars();
+  };
+
+  async function drawBars(){
+    const { counts, total } = await fetchGroupCounts();
+    const barsEl = document.getElementById('bars');
+    if (!barsEl) return;
+    if (total === 0){
+      barsEl.innerHTML = `<div class="empty-note">Todavía no llegaron lecturas. Compartí el enlace del test con la sala.</div>`;
+      return;
+    }
+    barsEl.innerHTML = ['A','B','C','D','E'].map(k=>{
+      const a = ARCHETYPES[k];
+      const n = counts[k];
+      const pct = total ? Math.round((n/total)*100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>${a.name} <span style="color:var(--muted); font-weight:400;">— ${a.epithet}</span></span>
+            <span class="n">${n} · ${pct}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%; background:${a.colorHex};"></div></div>
+        </div>
+      `;
+    }).join('') + `<div class="empty-note">${total} participante${total===1?'':'s'} registrado${total===1?'':'s'}</div>`;
+  }
+
+  drawBars();
+  stopGroupPoll();
+  groupPoll = setInterval(drawBars, 4000);
+}
+
+function stopGroupPoll(){
+  if (groupPoll){ clearInterval(groupPoll); groupPoll = null; }
+}
+
+function render(){
+  if (mode !== 'group') stopGroupPoll();
+  if (mode === 'intro') renderIntro();
+  else if (mode === 'quiz') renderQuestion();
+  else if (mode === 'result') renderResult();
+  else if (mode === 'group') renderGroup();
+}
+
+render();
+</script>
+</body>
+</html>
